@@ -1,16 +1,20 @@
 import { Link } from 'react-router-dom';
 import { Facebook, Linkedin, Youtube, MessageCircle } from 'lucide-react';
+import logo from '@/assets/logo.jpeg';
 
 export default function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Logo & Brand Section */}
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <span className="font-bold text-2xl text-primary-foreground">G</span>
-              </div>
+              <img
+                src={logo}
+                alt="Girar EV Garage Logo"
+                className="h-10 w-auto object-contain"
+              />
               <span className="font-bold text-xl text-foreground">Girar EV</span>
             </div>
             <p className="text-muted-foreground text-sm mb-4">
@@ -52,6 +56,7 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* Quick Links */}
           <div>
             <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
@@ -78,6 +83,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Contact */}
           <div>
             <h3 className="font-semibold mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -101,6 +107,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Services */}
           <div>
             <h3 className="font-semibold mb-4">Services</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
