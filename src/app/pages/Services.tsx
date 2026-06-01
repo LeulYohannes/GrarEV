@@ -63,13 +63,23 @@ export default function Services() {
     },
     {
       icon: <Wrench className="w-10 h-10" />,
-      title: 'General EV Maintenance',
+      title: 'General Maintenance',
       features: [
         'Regenerative brake system service',
         'Suspension inspection and maintenance',
         'Wheel alignment and balancing',
         'Tire service and replacement',
         'Body and paint work',
+      ],
+    },
+    {
+      icon: <Rocket className="w-10 h-10" />,
+      title: 'ICE to EV Conversion',
+      features: [
+        'Internal combustion engine to electric drivetrain conversion',
+        'Battery integration and thermal management',
+        'Safety and compliance upgrades',
+        'Charging integration and range optimization',
       ],
     },
     {
@@ -142,82 +152,41 @@ export default function Services() {
         <section className="py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold mb-4">Service clarity without extra cards</h2>
-              <p className="text-xl text-muted-foreground">
-                Our service offerings are presented as straightforward, easy-to-scan categories.
-              </p>
+              <h2 className="text-4xl sm:text-5xl font-bold mb-4">Providing all services with Highest Quality</h2>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 text-lg text-muted-foreground">
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Core EV support</h3>
-                <ul className="space-y-4 list-disc list-inside">
-                  <li>Battery diagnostics and BMS health checks</li>
-                  <li>Motor and inverter inspection</li>
-                  <li>Charging system evaluation and calibration</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Trusted for modern brands</h3>
-                <ul className="space-y-4 list-disc list-inside">
-                  <li>BYD high-voltage service readiness</li>
-                  <li>Volkswagen ID series diagnostics and tuning</li>
-                  <li>Cross-brand EV technology expertise</li>
-                </ul>
-              </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services.map((service, index) => (
+                <div key={index} className="bg-card rounded-lg p-6 border border-border hover:shadow-lg transition-shadow">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="text-primary mt-1">
+                      {service.icon}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold mb-1">{service.title}</h3>
+                      {service.badge && (
+                        <span className="inline-block text-xs font-semibold px-2 py-1 bg-primary/20 text-primary rounded">
+                          {service.badge}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    {service.features.slice(0, 3).map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-start gap-2">
+                        <span className="text-primary mt-1 flex-shrink-0">•</span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 text-lg text-muted-foreground">
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Why this works</h3>
-                <p>
-                  Clean page structure means visitors see the brand promise first, with supporting detail following without visual clutter.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">More than a photo</h3>
-                <p>
-                  The car image is part of the page background, not a separate card, creating a polished, immersive experience.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <section className="py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 text-lg text-muted-foreground">
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Advanced Diagnostics</h3>
-                <p>Multi-brand diagnostic support, battery state of health analysis, and performance evaluation.</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Battery Pack Services</h3>
-                <p>Health inspections, cooling system maintenance, module balancing, and BMS diagnostics.</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Electric Motor & Drivetrain</h3>
-                <p>Motor diagnostics, inverter troubleshooting, and efficiency optimization.</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">Software & Firmware Updates</h3>
-                <p>Firmware upgrades, vehicle software updates, system calibration, and performance tuning.</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">General EV Maintenance</h3>
-                <p>Regenerative brake service, suspension checks, alignment, tire care, and body maintenance.</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-4">DC Fast Charging</h3>
-                <p>Public charging services with two high-speed on-site chargers and convenient access.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
+*** End Patch
         <div className="bg-gradient-to-br from-primary/10 via-transparent to-transparent rounded-3xl p-12 mb-24">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 rounded-full text-primary font-semibold mb-6">

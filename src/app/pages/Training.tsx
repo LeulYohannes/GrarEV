@@ -23,7 +23,7 @@ export default function Training() {
     {
       icon: <Lightbulb className="w-6 h-6" />,
       title: 'Research Initiatives',
-      description: 'Advancing EV technology understanding in Ethiopia',
+      description: 'Advancing EV technology in Ethiopia',
     },
     {
       icon: <Award className="w-6 h-6" />,
@@ -78,7 +78,6 @@ export default function Training() {
                   'Accelerates national EV adoption',
                   'Builds sustainable technical capacity',
                   'Supports national technology development',
-                  'Strengthens energy independence',
                 ].map((item, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -167,15 +166,7 @@ export default function Training() {
             ))}
           </div>
 
-          <div className="bg-primary/10 border border-primary/20 rounded-xl p-8 text-center">
-            <p className="text-lg">
-              <span className="font-bold text-primary">Partnership Opportunity:</span>{' '}
-              <span className="text-muted-foreground">
-                We're actively seeking partnerships with educational institutions to develop comprehensive
-                EV technician training programs
-              </span>
-            </p>
-          </div>
+          
         </div>
 
         <div className="mb-24">

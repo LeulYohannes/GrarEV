@@ -46,9 +46,12 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,229,160,0.1),transparent_50%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
-          <div className="inline-block px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-8">
-            Ethiopia's First EV Maintainance and Training Center
+          <div className="inline-block px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-4">
+            Ethiopia's First EV Maintenance and Training Center
           </div>
+
+          <h2 className="text-2xl sm:text-3xl font-semibold mb-2 text-white/90">Want to maintain and service your EV?</h2>
+          <h3 className="text-3xl sm:text-4xl font-bold mb-6 text-white">Girar EV Maintenance and Training Center</h3>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
             Powering Ethiopia's
@@ -120,8 +123,7 @@ export default function Home() {
             <ul className="space-y-4">
               <li> We focus on EV expertise, precision diagnostics, battery health, and software support.</li>
               <li>Brand-aware EV maintenance for modern BYD and Volkswagen ID vehicles</li>
-              <li>Soft visual background imagery that supports the service story</li>
-              <li>Efficient, elegant presentation with clean typography and spacing</li>
+              
             </ul>
           </div>
         </div>
@@ -150,7 +152,7 @@ export default function Home() {
               <ul className="space-y-4 list-disc list-inside">
                 <li>Protects lifetime performance for BYD and Volkswagen ID vehicles</li>
                 <li>Maintains efficiency and reduces range loss</li>
-                <li>Ensures a premium service experience with no visual clutter</li>
+                
               </ul>
             </div>
           </div>
@@ -186,13 +188,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <Link
-                to="/industry"
-                className="inline-flex items-center gap-2 mt-8 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all hover:scale-105"
-              >
-                Learn More
-                <ArrowRight size={20} />
-              </Link>
+              
             </div>
 
             <div className="grid grid-cols-2 gap-6">

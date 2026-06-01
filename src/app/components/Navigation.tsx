@@ -26,7 +26,6 @@ export default function Navigation() {
     { name: 'Services', path: '/services' },
     { name: 'Training', path: '/training' },
     { name: 'Team', path: '/team' },
-    { name: 'Industry', path: '/industry' },
     { name: 'Expansion', path: '/expansion' },
     { name: 'Contact', path: '/contact' },
   ];

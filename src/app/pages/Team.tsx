@@ -27,11 +27,9 @@ export default function Team() {
       credentials: [
         'Political Economist',
         'Researcher',
-        'ALX Software Engineering Graduate',
-        'Futurist & Technology Strategist',
       ],
       description:
-        'Strategic thinker bridging policy, economics, and technology. Amha provides critical insights into market positioning, government relations, and long-term strategic planning for regional expansion.',
+        'Strategic thinker bridging policy, economics, and technology.',
     },
     {
       name: 'Ato Fisseha',
@@ -53,6 +51,7 @@ export default function Team() {
         'EV Systems Specialist',
         'Team Training & Development',
         '120+ Technicians Leadership',
+        'Oversees Training and R&D',
       ],
       description:
         'Technical leader overseeing our team of 120+ certified EV technicians. Getachew ensures service quality, drives technical innovation, and leads the development of our training programs.',
@@ -142,45 +141,7 @@ export default function Team() {
               </div>
             </div>
 
-            <div>
-              <h3 className="text-2xl font-bold mb-6">Current Openings</h3>
-              <div className="space-y-4">
-                {[
-                  { title: 'EV Technician', level: 'Multiple Positions' },
-                  { title: 'Diagnostic Specialist', level: 'Senior Level' },
-                  { title: 'Training Coordinator', level: 'Mid Level' },
-                  { title: 'Customer Service Representative', level: 'Entry Level' },
-                ].map((job, index) => (
-                  <div key={index} className="p-4">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <h4 className="font-bold mb-1">{job.title}</h4>
-                        <p className="text-sm text-muted-foreground">{job.level}</p>
-                      </div>
-                      <Link
-                        to="/contact"
-                        className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-all"
-                      >
-                        Apply
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 pt-6 border-t border-border text-center">
-                <p className="text-sm text-muted-foreground mb-4">
-                  Don't see the right position? Send us your resume anyway!
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all"
-                >
-                  <Mail size={18} />
-                  Contact Us
-                </Link>
-              </div>
-            </div>
+            
           </div>
         </div>
 
@@ -188,7 +149,7 @@ export default function Team() {
           <div className="text-center mb-12">
             <h2 className="text-4xl sm:text-5xl font-bold mb-4">Our Impact</h2>
             <p className="text-xl text-muted-foreground">
-              Building Ethiopia's EV ecosystem one technician at a time
+              Building Ethiopia's EV ecosystem one step at a time
             </p>
           </div>
 

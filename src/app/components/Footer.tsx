@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Linkedin, Youtube, MessageCircle } from 'lucide-react';
 import logo from '@/assets/logo.jpeg';
 
 export default function Footer() {
@@ -22,36 +21,15 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://facebook.com"
+                href="https://www.tiktok.com/@girarevgarage"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="Girar EV TikTok"
+                className="text-muted-foreground hover:text-primary transition-colors flex items-center"
               >
-                <Facebook size={20} />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Youtube size={20} />
-              </a>
-              <a
-                href="https://t.me"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                <MessageCircle size={20} />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+                  <path d="M12.5 2v7.7c0 .5.4.9.9.9 2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5V9.6a4.5 4.5 0 01-4.5-4.5V3.1h3.6C11 3.1 12 3.6 12.5 4.5 13 5.4 12.5 2 12.5 2z" />
+                </svg>
               </a>
             </div>
           </div>
@@ -87,21 +65,13 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Gofa & Jacross</li>
+              <li>Gofa</li>
+              <li>Jacross</li>
+              <li>Torhayloch</li>
               <li>Addis Ababa, Ethiopia</li>
               <li className="pt-2">
                 <a href="tel:+251973731303" className="hover:text-primary transition-colors">
                   0973731303
-                </a>
-              </li>
-              <li>
-                <a href="tel:+251973073307" className="hover:text-primary transition-colors">
-                  0973073307
-                </a>
-              </li>
-              <li>
-                <a href="tel:+251973731326" className="hover:text-primary transition-colors">
-                  0973731326
                 </a>
               </li>
             </ul>
@@ -122,7 +92,7 @@ export default function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Girar EV Garage, Training and Research Center (PLC). All rights reserved.</p>
-          <p className="mt-2">Founded 1979 - Leading EV Innovation Since Day One</p>
+          <p className="mt-2">Since 1979 – Currently Leading EV Maintenance and Training Center</p>
         </div>
       </div>
     </footer>

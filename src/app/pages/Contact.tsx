@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Facebook, Linkedin, Youtube, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Mail, CheckCircle2 } from 'lucide-react';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -55,7 +55,7 @@ export default function Contact() {
     {
       icon: <MapPin className="w-6 h-6" />,
       title: 'Location',
-      details: ['Gofa & Jacross', 'Addis Ababa, Ethiopia'],
+      details: ['Gofa', 'Jacross', 'Torhayloch', 'Addis Ababa, Ethiopia'],
     },
     {
       icon: <Phone className="w-6 h-6" />,
@@ -66,10 +66,15 @@ export default function Contact() {
   ];
 
   const socialMedia = [
-    { name: 'YouTube', icon: <Youtube className="w-6 h-6" />, url: 'https://youtube.com' },
-    { name: 'Telegram', icon: <MessageCircle className="w-6 h-6" />, url: 'https://t.me' },
-    { name: 'Facebook', icon: <Facebook className="w-6 h-6" />, url: 'https://facebook.com' },
-    { name: 'LinkedIn', icon: <Linkedin className="w-6 h-6" />, url: 'https://linkedin.com' },
+    {
+      name: 'TikTok',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor" aria-hidden="true">
+          <path d="M12.5 2v7.7c0 .5.4.9.9.9 2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5V9.6a4.5 4.5 0 01-4.5-4.5V3.1h3.6C11 3.1 12 3.6 12.5 4.5 13 5.4 12.5 2 12.5 2z" />
+        </svg>
+      ),
+      url: 'https://www.tiktok.com/@girarevgarage',
+    },
   ];
 
   return (
@@ -276,12 +281,12 @@ export default function Contact() {
             Visit Our Facility
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Located at Gofa & Jacross in Addis Ababa. Come see Ethiopia's premier EV service center in action.
+            Located at Gofa, Jacross, and Torhayloch in Addis Ababa. Come see Ethiopia's premier EV service center in action.
           </p>
-          <div className="inline-flex items-center gap-2 px-6 py-3 bg-secondary rounded-lg">
-            <MapPin className="w-5 h-5 text-primary" />
-            <span className="font-semibold">Gofa & Jacross, Addis Ababa, Ethiopia</span>
-          </div>
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-secondary rounded-lg">
+              <MapPin className="w-5 h-5 text-primary" />
+              <span className="font-semibold">Gofa, Jacross & Torhayloch, Addis Ababa, Ethiopia</span>
+            </div>
         </div>
       </div>
     </div>

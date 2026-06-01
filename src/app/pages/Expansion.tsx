@@ -73,27 +73,8 @@ export default function Expansion() {
           </p>
         </div>
 
-        <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-8 mb-16">
-          <div className="flex items-start gap-4">
-            <AlertCircle className="w-8 h-8 text-destructive flex-shrink-0 mt-1" />
-            <div>
-              <h2 className="text-2xl font-bold mb-3">Current Capacity Challenge</h2>
-              <div className="space-y-3 text-lg text-muted-foreground">
-                <p>
-                  <span className="font-bold text-foreground">Our facilities are at maximum capacity.</span>{' '}
-                  We currently service more than 40 vehicles per day, but demand significantly exceeds our
-                  available workshop space.
-                </p>
-                <p>
-                  Without expansion, we cannot adequately serve Ethiopia's growing EV fleet or fulfill our mission
-                  to train the next generation of EV technicians.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
           <div>
             <h2 className="text-4xl sm:text-5xl font-bold mb-8">Why Expansion Matters</h2>
             <div className="space-y-6">
@@ -113,31 +94,6 @@ export default function Expansion() {
               </p>
             </div>
           </div>
-
-          <div className="bg-card border border-border rounded-2xl p-8">
-            <h3 className="text-2xl font-bold mb-6">Expansion Requirements</h3>
-            <p className="text-muted-foreground mb-6">
-              To meet current demand and build for the future, we require land for:
-            </p>
-            <div className="space-y-3">
-              {expansionNeeds.map((need, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">{need}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 pt-8 border-t border-border">
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-6">
-                <div className="text-4xl font-bold text-primary mb-2">3x</div>
-                <p className="text-sm text-muted-foreground">
-                  Projected service capacity increase with expanded facilities
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <div className="mb-24">
           <div className="text-center mb-12">

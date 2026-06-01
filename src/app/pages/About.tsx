@@ -8,7 +8,7 @@ export default function About() {
         <div className="text-center mb-16">
           <h1 className="text-5xl sm:text-6xl font-bold mb-6">About Girar EV</h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            From a family business established in 1979 to Ethiopia's premier EV service center
+            A family business EV services, maintenance and training center.
           </p>
         </div>
 
@@ -51,9 +51,7 @@ export default function About() {
               <div className="text-4xl font-bold text-primary mb-2">40+ Vehicles</div>
               <p className="text-muted-foreground">Serviced daily at our facilities</p>
               <div className="mt-4 pt-4 border-t border-border">
-                <p className="text-sm text-destructive">
-                  Demand significantly exceeds our current workshop space
-                </p>
+                
               </div>
             </div>
           </div>
@@ -134,7 +132,7 @@ export default function About() {
 
         <div className="bg-card border border-border rounded-2xl p-12 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-            Join Us in Building Ethiopia's Electric Future
+            Join Us in Building Ethiopia's EV Future
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Whether you need service, want to join our team, or support our expansion plans
