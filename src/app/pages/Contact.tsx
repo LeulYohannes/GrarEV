@@ -214,7 +214,7 @@ export default function Contact() {
                       </div>
                       <h3 className="text-xl font-bold">{info.title}</h3>
                     </div>
-                    <div className="ml-15 space-y-2">
+                    <div className="ml-6 space-y-2">
                       {info.details.map((detail, i) => (
                         <p key={i} className="text-muted-foreground">
                           {info.links ? (

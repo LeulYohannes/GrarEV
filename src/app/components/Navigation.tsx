@@ -33,22 +33,25 @@ export default function Navigation() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur-md py-4 shadow-lg' : 'bg-transparent py-6'
+        isScrolled
+          ? 'bg-background/95 backdrop-blur-xl py-4 shadow-[0_22px_80px_rgba(0,0,0,0.32)] border-b border-primary/10'
+          : 'bg-transparent py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-3">
-  <img 
-    src={logo} 
-    alt="Girar EV Garage Logo" 
-    className="h-10 w-auto object-contain"
-  />
-  <div className="flex flex-col">
-    <span className="font-bold text-xl text-foreground">Girar EV</span>
-    <span className="text-xs text-muted-foreground">Powering Clean Transportation</span>
-  </div>
-</Link>
+        <div className="flex items-center justify-between gap-6">
+          <Link to="/" className="flex items-center gap-3">
+            <img src={logo} alt="Girar EV Garage Logo" className="h-10 w-auto object-contain" />
+            <div className="flex flex-col">
+              <span className="font-bold text-xl uppercase tracking-[0.18em] text-foreground">
+                Girar EV
+              </span>
+              <span className="text-xs tracking-[0.24em] text-muted-foreground">
+                Powering Clean Transportation
+              </span>
+            </div>
+          </Link>
+
           <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
@@ -70,7 +73,7 @@ export default function Navigation() {
 
           <Link
             to="/contact"
-            className="hidden lg:block px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-all hover:scale-105"
+            className="hidden lg:inline-flex items-center justify-center rounded-full px-6 py-3 bg-gradient-to-r from-primary via-[#ff4b4b] to-[#e02d2d] text-primary-foreground font-semibold shadow-[0_18px_50px_rgba(255,45,45,0.22)] transition-all hover:scale-[1.01]"
           >
             Book Service
           </Link>
@@ -78,22 +81,23 @@ export default function Navigation() {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden p-2 text-foreground hover:text-primary transition-colors"
+            aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden mt-4 py-4 border-t border-border">
-            <div className="flex flex-col space-y-4">
+          <div className="lg:hidden mt-4 rounded-3xl border border-border bg-background/95 p-4 shadow-[0_30px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+            <div className="flex flex-col gap-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-4 py-2 rounded-lg transition-colors ${
+                  className={`rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                     location.pathname === link.path
                       ? 'bg-primary text-primary-foreground'
-                      : 'text-foreground hover:bg-secondary'
+                      : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
                   }`}
                 >
                   {link.name}
@@ -101,7 +105,7 @@ export default function Navigation() {
               ))}
               <Link
                 to="/contact"
-                className="mx-4 px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium text-center hover:bg-primary/90"
+                className="mx-4 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-primary-foreground shadow-[0_18px_40px_rgba(255,45,45,0.18)] transition-all hover:bg-primary/90"
               >
                 Book Service
               </Link>
