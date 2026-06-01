@@ -5,7 +5,6 @@ import logo from '@/assets/logo.jpeg';
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -15,10 +14,6 @@ export default function Navigation() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -52,12 +47,12 @@ export default function Navigation() {
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap px-2 py-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative group transition-colors ${
+                className={`relative inline-flex shrink-0 items-center px-2 py-1 transition-colors ${
                   location.pathname === link.path ? 'text-primary' : 'text-foreground hover:text-primary'
                 }`}
               >
@@ -73,45 +68,12 @@ export default function Navigation() {
 
           <Link
             to="/contact"
-            className="hidden lg:inline-flex items-center justify-center rounded-full px-6 py-3 bg-gradient-to-r from-primary via-[#ff4b4b] to-[#e02d2d] text-primary-foreground font-semibold shadow-[0_18px_50px_rgba(255,45,45,0.22)] transition-all hover:scale-[1.01]"
+            className="inline-flex items-center justify-center rounded-full px-6 py-3 bg-gradient-to-r from-primary via-[#ff4b4b] to-[#e02d2d] text-primary-foreground font-semibold shadow-[0_18px_50px_rgba(255,45,45,0.22)] transition-all hover:scale-[1.01]"
           >
             Book Service
           </Link>
-
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-foreground hover:text-primary transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
 
-        {isMobileMenuOpen && (
-          <div className="lg:hidden mt-4 rounded-3xl border border-border bg-background/95 p-4 shadow-[0_30px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl">
-            <div className="flex flex-col gap-3">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
-                    location.pathname === link.path
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Link
-                to="/contact"
-                className="mx-4 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-primary-foreground shadow-[0_18px_40px_rgba(255,45,45,0.18)] transition-all hover:bg-primary/90"
-              >
-                Book Service
-              </Link>
-            </div>
-          </div>
-        )}
       </div>
     </nav>
   );
