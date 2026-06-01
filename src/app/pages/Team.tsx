@@ -2,6 +2,12 @@ import { Link } from 'react-router-dom';
 import { Mail, Linkedin, ArrowRight } from 'lucide-react';
 
 export default function Team() {
+  const heroBgImage = {
+    src: 'https://images.unsplash.com/photo-1694027655519-016c93b014e6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    alt: 'BYD electric vehicle silhouette with team focus',
+    brands: 'BYD and Volkswagen ID series',
+  };
+
   const team = [
     {
       name: 'Zelalem Bayu',
@@ -63,42 +69,52 @@ export default function Team() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">
-          {team.map((member, index) => (
-            <div
-              key={index}
-              className="bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all group"
-            >
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold mb-2 group-hover:text-primary transition-colors">
-                    {member.name}
-                  </h2>
-                  <p className="text-lg text-primary font-semibold">{member.role}</p>
-                </div>
-                <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary transition-all">
-                  <span className="text-3xl font-bold text-primary group-hover:text-primary-foreground transition-colors">
-                    {member.name.charAt(0)}
-                  </span>
-                </div>
-              </div>
+        <section className="relative py-24 overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${heroBgImage.src})` }}
+          />
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold mb-6">
+              Leadership for BYD and Volkswagen ID series service
+            </span>
+            <h1 className="text-5xl sm:text-6xl font-bold mb-6 text-white">Our Leadership Team</h1>
+            <p className="text-xl text-white/80 max-w-3xl mx-auto">
+              Experienced professionals guiding Ethiopia's electric vehicle transformation with clear, modern strategy.
+            </p>
+          </div>
+        </section>
 
-              <p className="text-muted-foreground mb-6 leading-relaxed">{member.description}</p>
-
-              <div className="border-t border-border pt-6">
-                <h3 className="font-semibold mb-3">Key Credentials</h3>
-                <ul className="space-y-2">
-                  {member.credentials.map((credential, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                      <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                      <span>{credential}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <section className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold mb-4">Experts in electric vehicle care and leadership</h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                Our leadership blends technical EV expertise with operations, policy, and customer care for a well-rounded service experience.
+              </p>
             </div>
-          ))}
-        </div>
+            <div className="space-y-10">
+              {team.map((member, index) => (
+                <div key={index} className="space-y-4">
+                  <div>
+                    <div className="text-3xl font-bold">{member.name}</div>
+                    <div className="text-lg text-primary font-semibold">{member.role}</div>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed">{member.description}</p>
+                  <ul className="grid gap-2 sm:grid-cols-2 text-muted-foreground">
+                    {member.credentials.map((credential, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <div className="w-2.5 h-2.5 bg-primary rounded-full mt-2" />
+                        <span>{credential}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <div className="bg-gradient-to-br from-primary/10 via-transparent to-transparent rounded-3xl p-12 mb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -126,7 +142,7 @@ export default function Team() {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-2xl p-8">
+            <div>
               <h3 className="text-2xl font-bold mb-6">Current Openings</h3>
               <div className="space-y-4">
                 {[
@@ -135,10 +151,7 @@ export default function Team() {
                   { title: 'Training Coordinator', level: 'Mid Level' },
                   { title: 'Customer Service Representative', level: 'Entry Level' },
                 ].map((job, index) => (
-                  <div
-                    key={index}
-                    className="bg-secondary/30 border border-border rounded-lg p-4 hover:border-primary/50 transition-all"
-                  >
+                  <div key={index} className="p-4">
                     <div className="flex items-start justify-between">
                       <div>
                         <h4 className="font-bold mb-1">{job.title}</h4>
@@ -171,7 +184,7 @@ export default function Team() {
           </div>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-12">
+        <div className="p-12">
           <div className="text-center mb-12">
             <h2 className="text-4xl sm:text-5xl font-bold mb-4">Our Impact</h2>
             <p className="text-xl text-muted-foreground">

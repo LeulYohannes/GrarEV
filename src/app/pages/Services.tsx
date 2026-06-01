@@ -14,6 +14,12 @@ import {
 } from 'lucide-react';
 
 export default function Services() {
+  const heroBgImage = {
+    src: 'https://images.unsplash.com/photo-1571872579986-c175acbbcc5a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dm9sa3N3YWdlbiUyMElEfGVufDB8fDB8fHww',
+    alt: 'Volkswagen ID series electric vehicle',
+    brands: 'BYD and Volkswagen ID series',
+  };
+
   const services = [
     {
       icon: <Activity className="w-10 h-10" />,
@@ -116,34 +122,101 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="group bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all hover:scale-105"
-            >
-              <div className="flex items-start justify-between mb-6">
-                <div className="p-4 bg-primary/10 text-primary rounded-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                  {service.icon}
-                </div>
-                {service.badge && (
-                  <span className="px-3 py-1 bg-primary text-primary-foreground rounded-full text-xs font-bold animate-pulse">
-                    {service.badge}
-                  </span>
-                )}
-              </div>
-              <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-              <ul className="space-y-3">
-                {service.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-3 text-muted-foreground">
-                    <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+        <section className="relative py-24 overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${heroBgImage.src})` }}
+          />
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold mb-6">
+              Supporting BYD and Volkswagen ID series
+            </span>
+            <h1 className="text-5xl sm:text-6xl font-bold mb-6 text-white">Our Services</h1>
+            <p className="text-xl text-white/80 max-w-3xl mx-auto">
+              Comprehensive EV maintenance and repair for modern electric vehicle brands with a streamlined page design.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl sm:text-5xl font-bold mb-4">Service clarity without extra cards</h2>
+              <p className="text-xl text-muted-foreground">
+                Our service offerings are presented as straightforward, easy-to-scan categories.
+              </p>
             </div>
-          ))}
-        </div>
+            <div className="grid gap-8 md:grid-cols-2 text-lg text-muted-foreground">
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Core EV support</h3>
+                <ul className="space-y-4 list-disc list-inside">
+                  <li>Battery diagnostics and BMS health checks</li>
+                  <li>Motor and inverter inspection</li>
+                  <li>Charging system evaluation and calibration</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Trusted for modern brands</h3>
+                <ul className="space-y-4 list-disc list-inside">
+                  <li>BYD high-voltage service readiness</li>
+                  <li>Volkswagen ID series diagnostics and tuning</li>
+                  <li>Cross-brand EV technology expertise</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-8 text-lg text-muted-foreground">
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Why this works</h3>
+                <p>
+                  Clean page structure means visitors see the brand promise first, with supporting detail following without visual clutter.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">More than a photo</h3>
+                <p>
+                  The car image is part of the page background, not a separate card, creating a polished, immersive experience.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-10 text-lg text-muted-foreground">
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Advanced Diagnostics</h3>
+                <p>Multi-brand diagnostic support, battery state of health analysis, and performance evaluation.</p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Battery Pack Services</h3>
+                <p>Health inspections, cooling system maintenance, module balancing, and BMS diagnostics.</p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Electric Motor & Drivetrain</h3>
+                <p>Motor diagnostics, inverter troubleshooting, and efficiency optimization.</p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Software & Firmware Updates</h3>
+                <p>Firmware upgrades, vehicle software updates, system calibration, and performance tuning.</p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">General EV Maintenance</h3>
+                <p>Regenerative brake service, suspension checks, alignment, tire care, and body maintenance.</p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">DC Fast Charging</h3>
+                <p>Public charging services with two high-speed on-site chargers and convenient access.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div className="bg-gradient-to-br from-primary/10 via-transparent to-transparent rounded-3xl p-12 mb-24">
           <div className="text-center mb-12">
@@ -157,28 +230,18 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg text-muted-foreground">
             {futureServices.map((service, index) => (
-              <div
-                key={index}
-                className="bg-card border border-border rounded-xl p-8 hover:border-primary/50 transition-all"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="p-3 bg-primary/10 text-primary rounded-lg">
-                    {service.icon}
-                  </div>
-                  <span className="px-3 py-1 bg-secondary text-foreground rounded-full text-xs font-semibold">
-                    {service.status}
-                  </span>
-                </div>
+              <div key={index}>
                 <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground">{service.description}</p>
+                <p className="mb-2">{service.description}</p>
+                <p className="text-sm text-muted-foreground">{service.status}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-12">
+        <div className="p-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold mb-6">
@@ -203,9 +266,9 @@ export default function Services() {
             </div>
 
             <div className="space-y-6">
-              <div className="bg-primary/10 border border-primary/20 rounded-xl p-8">
+              <div>
                 <h3 className="text-2xl font-bold mb-4">Why Choose Us?</h3>
-                <ul className="space-y-4">
+                <ul className="space-y-4 text-lg text-muted-foreground">
                   {[
                     'Independent, brand-agnostic service',
                     '120+ certified EV technicians',
@@ -215,10 +278,8 @@ export default function Services() {
                     'Quality guaranteed',
                   ].map((item, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="text-primary-foreground text-sm font-bold">{index + 1}</span>
-                      </div>
-                      <span className="text-lg">{item}</span>
+                      <div className="w-2.5 h-2.5 bg-primary rounded-full mt-2" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>

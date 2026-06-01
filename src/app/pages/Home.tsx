@@ -27,21 +27,33 @@ function Counter({ end, duration = 2000, suffix = '' }: { end: number; duration?
 }
 
 export default function Home() {
+  const heroBgImage = {
+    src: 'https://images.unsplash.com/photo-1694027655519-016c93b014e6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    alt: 'BYD electric vehicle',
+    brands: 'BYD and Volkswagen ID series',
+  };
+
   return (
     <div className="min-h-screen">
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroBgImage.src})` }}
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,229,160,0.1),transparent_50%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
           <div className="inline-block px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-8">
-            Ethiopia's First-Mover EV Service Provider
+            Ethiopia's First EV Maintainance and Training Center
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
             Powering Ethiopia's
             <br />
-            Electric Future
+            EV Future
           </h1>
 
           <p className="text-xl sm:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto">
@@ -65,95 +77,82 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto text-white/90">
             {[
               { number: 40, suffix: '+', label: 'Years Experience' },
-              { number: 120, suffix: '+', label: 'Trained Technicians' },
+              { number: 120, suffix: '+', label: 'EV Technicians' },
               { number: 40, suffix: '+', label: 'Daily Services' },
               { number: 1979, suffix: '', label: 'Established' },
             ].map((stat, index) => (
-              <div key={index} className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all">
-                <div className="text-4xl font-bold text-primary mb-2">
+              <div key={index} className="text-center">
+                <div className="text-4xl font-bold text-white mb-2">
                   <Counter end={stat.number} suffix={stat.suffix} />
                 </div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
+                <div className="text-sm text-white/70">{stat.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-card">
+      <section className="relative py-24 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{
+            backgroundImage:
+              'url(https://images.unsplash.com/photo-1571872579986-c175acbbcc5a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dm9sa3N3YWdlbiUyMElEfGVufDB8fDB8fHww)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background to-transparent" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold mb-4">
+              Serving all Electric Vehicles
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              Premium electric vehicle service and support
+            </h2>
+            
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-lg text-muted-foreground">
+            
+          
+            <ul className="space-y-4">
+              <li> We focus on EV expertise, precision diagnostics, battery health, and software support.</li>
+              <li>Brand-aware EV maintenance for modern BYD and Volkswagen ID vehicles</li>
+              <li>Soft visual background imagery that supports the service story</li>
+              <li>Efficient, elegant presentation with clean typography and spacing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold mb-4">Comprehensive EV Services</h2>
             <p className="text-xl text-muted-foreground">
-              Multi-brand support with cutting-edge diagnostic technology
+              We support BYD and Volkswagen ID models with service tailored for electric vehicle systems.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Battery className="w-8 h-8" />,
-                title: 'Advanced Diagnostics',
-                description: 'Multi-brand diagnostics, battery state of health analysis, and performance evaluation',
-              },
-              {
-                icon: <Zap className="w-8 h-8" />,
-                title: 'Battery Pack Services',
-                description: 'Health inspections, cooling system flushing, module balancing, and BMS diagnostics',
-              },
-              {
-                icon: <Settings className="w-8 h-8" />,
-                title: 'Motor & Drivetrain',
-                description: 'Motor diagnostics, inverter troubleshooting, and efficiency optimization',
-              },
-              {
-                icon: <Wrench className="w-8 h-8" />,
-                title: 'Software Updates',
-                description: 'Firmware upgrades, vehicle software updates, and performance optimization',
-              },
-              {
-                icon: <CheckCircle2 className="w-8 h-8" />,
-                title: 'General Maintenance',
-                description: 'Regenerative brakes, suspension, alignment, tires, body and paint work',
-              },
-              {
-                icon: <TrendingUp className="w-8 h-8" />,
-                title: 'DC Fast Charging',
-                description: 'Two on-site fast chargers providing public charging services',
-                badge: 'LIVE',
-              },
-            ].map((service, index) => (
-              <div
-                key={index}
-                className="group bg-background border border-border rounded-xl p-8 hover:border-primary/50 transition-all hover:scale-105"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="p-3 bg-primary/10 text-primary rounded-lg group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                    {service.icon}
-                  </div>
-                  {service.badge && (
-                    <span className="px-3 py-1 bg-primary text-primary-foreground rounded-full text-xs font-bold animate-pulse">
-                      {service.badge}
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground">{service.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all hover:scale-105"
-            >
-              View All Services
-              <ArrowRight size={20} />
-            </Link>
+          <div className="grid gap-8 md:grid-cols-2 text-lg text-muted-foreground">
+            <div>
+              <h3 className="text-2xl font-semibold mb-4">What we do</h3>
+              <ul className="space-y-4 list-disc list-inside">
+                <li>Battery diagnostics, cooling system maintenance, and BMS support</li>
+                <li>Motor and inverter checks for efficient EV operation</li>
+                <li>Software updates, charging system calibration, and safety inspections</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold mb-4">Why it matters</h3>
+              <ul className="space-y-4 list-disc list-inside">
+                <li>Protects lifetime performance for BYD and Volkswagen ID vehicles</li>
+                <li>Maintains efficiency and reduces range loss</li>
+                <li>Ensures a premium service experience with no visual clutter</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -198,14 +197,23 @@ export default function Home() {
 
             <div className="grid grid-cols-2 gap-6">
               {[
-                { title: 'Insurance Partners', items: ['Nyala Insurance', 'Awash Insurance', 'Anbessa Insurance'] },
-                { title: 'Supported Brands', items: ['BYD', 'Toyota BZ4X', 'Volkswagen ID', 'Changan E-Star', 'Jetour EVs'] },
+                {
+                  title: 'Insurance Partners',
+                  subtitle: 'All insurance companies including',
+                  items: ['Nyala Insurance', 'Awash Insurance', 'Anbessa Insurance'],
+                },
+                {
+                  title: 'Supported Brands',
+                  subtitle: 'All major EV brands including',
+                  items: ['BYD', 'Toyota BZ4X', 'Volkswagen ID series', 'Changan E-Star', 'Jetour EVs and many more '],
+                },
               ].map((card, index) => (
-                <div key={index} className="col-span-2 bg-card border border-border rounded-xl p-8">
-                  <h3 className="text-xl font-bold mb-4">{card.title}</h3>
-                  <ul className="space-y-2">
+                <div key={index} className="col-span-2 p-0">
+                  <h3 className="text-xl font-bold mb-1">{card.title}</h3>
+                  <p className="text-sm font-bold text-white mb-4">{card.subtitle}</p>
+                  <ul className="space-y-2 text-muted-foreground">
                     {card.items.map((item, i) => (
-                      <li key={i} className="text-muted-foreground flex items-center gap-2">
+                      <li key={i} className="flex items-center gap-2">
                         <div className="w-1.5 h-1.5 bg-primary rounded-full" />
                         {item}
                       </li>
