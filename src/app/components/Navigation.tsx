@@ -34,7 +34,7 @@ export default function Navigation() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="Girar EV Garage Logo" className="h-10 w-auto object-contain" />
             <div className="flex flex-col">
@@ -47,12 +47,21 @@ export default function Navigation() {
             </div>
           </Link>
 
-          <div className="flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap px-2 py-2">
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center rounded-full px-6 py-3 bg-gradient-to-r from-primary via-[#ff4b4b] to-[#e02d2d] text-primary-foreground font-semibold shadow-[0_18px_50px_rgba(255,45,45,0.22)] transition-all hover:scale-[1.01]"
+          >
+            Book Service
+          </Link>
+        </div>
+
+        <div className="mt-4 overflow-x-auto rounded-full bg-background/80 px-2 py-3 shadow-sm sm:px-3">
+          <div className="flex items-center gap-4 whitespace-nowrap">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative inline-flex shrink-0 items-center px-2 py-1 transition-colors ${
+                className={`relative inline-flex shrink-0 items-center px-3 py-2 text-sm font-medium transition-colors ${
                   location.pathname === link.path ? 'text-primary' : 'text-foreground hover:text-primary'
                 }`}
               >
@@ -65,15 +74,7 @@ export default function Navigation() {
               </Link>
             ))}
           </div>
-
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center rounded-full px-6 py-3 bg-gradient-to-r from-primary via-[#ff4b4b] to-[#e02d2d] text-primary-foreground font-semibold shadow-[0_18px_50px_rgba(255,45,45,0.22)] transition-all hover:scale-[1.01]"
-          >
-            Book Service
-          </Link>
         </div>
-
       </div>
     </nav>
   );
